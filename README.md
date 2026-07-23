@@ -1,7 +1,7 @@
 <div align="center">
   
   <a href="https://hash-tech.org">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=800&size=40&pause=1000&color=2563EB&center=true&vCenter=true&width=600&height=80&lines=HASH+EduFlow;Smarter+Scheduling;Better+Learning;AI-Powered+CampusOS" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=800&size=40&pause=1000&color=2563EB&center=true&vCenter=true&width=600&height=80&lines=HASH+EduFlow;Nano+Seven;Smarter+Scheduling;Better+Learning;AI-Powered+CampusOS" alt="Typing SVG" />
   </a>
 
   <p align="center">
