@@ -28,12 +28,6 @@
   <a href="#">
     <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" alt="Line" />
   </a>
-  
- 
-  
-  <a href="#">
-    <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" alt="Line" />
-  </a>
 
 </div>
 
