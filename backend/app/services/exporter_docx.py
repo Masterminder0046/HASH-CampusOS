@@ -1,0 +1,133 @@
+import io
+import docx
+from docx.shared import Inches, Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls, qn
+
+def set_cell_background(cell, fill_hex):
+    tcPr = cell._tc.get_or_add_tcPr()
+    shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
+    tcPr.append(shd)
+
+def generate_docx_timetable(config_info: dict, class_info: dict, grid_data: list) -> bytes:
+    doc = docx.Document()
+    
+    # Page setup - Landscape
+    section = doc.sections[0]
+    section.orientation = docx.enum.section.WD_ORIENT.LANDSCAPE
+    section.page_width = Inches(11.69)
+    section.page_height = Inches(8.27)
+    section.top_margin = Inches(0.5)
+    section.bottom_margin = Inches(0.5)
+    section.left_margin = Inches(0.5)
+    section.right_margin = Inches(0.5)
+
+    # Title & Header
+    title_p = doc.add_paragraph()
+    title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run_title = title_p.add_run(config_info.get("institution_name", "Engineering & Technology College").upper())
+    run_title.font.name = "Calibri"
+    run_title.font.size = Pt(16)
+    run_title.font.bold = True
+    run_title.font.color.rgb = RGBColor(30, 41, 59)
+
+    sub_p = doc.add_paragraph()
+    sub_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run_sub = sub_p.add_run(
+        f"DEPARTMENT OF {class_info.get('department_name', 'ENGINEERING').upper()}\n"
+        f"CLASS TIMETABLE — {class_info.get('year', '')} ({class_info.get('section', '')}) | Semester: {class_info.get('semester', 'Sem 1')}"
+    )
+    run_sub.font.name = "Calibri"
+    run_sub.font.size = Pt(12)
+    run_sub.font.bold = True
+    run_sub.font.color.rgb = RGBColor(71, 85, 105)
+
+    doc.add_paragraph().paragraph_format.space_after = Pt(6)
+
+    # Prepare Timetable Grid
+    days = config_info.get("working_days", ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"])
+    periods_count = config_info.get("periods_per_day", 7)
+    
+    # Create Table: Rows = Days + Header, Cols = Day Name + Periods
+    table = doc.add_table(rows=len(days) + 1, cols=periods_count + 1)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+
+    # Header Row
+    hdr_cells = table.rows[0].cells
+    hdr_cells[0].text = "DAY / PERIOD"
+    set_cell_background(hdr_cells[0], "1E293B")
+    hdr_cells[0].paragraphs[0].runs[0].font.color.rgb = RGBColor(255, 255, 255)
+    hdr_cells[0].paragraphs[0].runs[0].font.bold = True
+
+    for p in range(1, periods_count + 1):
+        hdr_cells[p].text = f"Period {p}"
+        set_cell_background(hdr_cells[p], "1E293B")
+        hdr_cells[p].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        hdr_cells[p].paragraphs[0].runs[0].font.color.rgb = RGBColor(255, 255, 255)
+        hdr_cells[p].paragraphs[0].runs[0].font.bold = True
+
+    # Map grid_data by (day, period_index)
+    grid_map = {(item["day"], item["period_index"]): item for item in grid_data}
+
+    # Data Rows
+    for r_idx, day_name in enumerate(days):
+        row_cells = table.rows[r_idx + 1].cells
+        # Day Header
+        row_cells[0].text = day_name
+        set_cell_background(row_cells[0], "F1F5F9")
+        row_cells[0].paragraphs[0].runs[0].font.bold = True
+        row_cells[0].paragraphs[0].runs[0].font.color.rgb = RGBColor(15, 23, 42)
+
+        for p in range(1, periods_count + 1):
+            cell = row_cells[p]
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+            item = grid_map.get((day_name, p))
+            if item:
+                s_code = item.get("subject_code", "FREE")
+                s_name = item.get("subject_name", "")
+                st_name = item.get("staff_name", "-")
+                r_name = item.get("room_name", "-")
+                s_type = item.get("subject_type", "theory")
+
+                cell_p = cell.paragraphs[0]
+                cell_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+                if s_code == "FREE":
+                    cell_p.text = "FREE"
+                    set_cell_background(cell, "F8FAFC")
+                else:
+                    r1 = cell_p.add_run(f"{s_code}\n")
+                    r1.bold = True
+                    r1.font.size = Pt(9.5)
+                    
+                    r2 = cell_p.add_run(f"Staff: {st_name}\nRoom: {r_name}")
+                    r2.font.size = Pt(8)
+                    r2.font.color.rgb = RGBColor(71, 85, 105)
+
+                    if s_type == "lab":
+                        set_cell_background(cell, "E0F2FE")  # Light blue for labs
+                    elif s_type == "elective":
+                        set_cell_background(cell, "FEF3C7")  # Light amber for electives
+                    else:
+                        set_cell_background(cell, "F3F4F6")
+
+    doc.add_paragraph().paragraph_format.space_after = Pt(12)
+
+    # Legend / Signatures Footer
+    footer_p = doc.add_paragraph()
+    footer_p.add_run("Effective Date: Immediate   |   Generated by Auto Timetable Generator\n\n").font.size = Pt(9)
+    
+    sig_table = doc.add_table(rows=1, cols=3)
+    sig_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    sig_cells = sig_table.rows[0].cells
+    sig_cells[0].text = "_______________________\nTime-Table Coordinator"
+    sig_cells[1].text = "_______________________\nHead of Department"
+    sig_cells[2].text = "_______________________\nPrincipal / Dean"
+    for c in sig_cells:
+        c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    buffer = io.BytesIO()
+    doc.save(buffer)
+    return buffer.getvalue()

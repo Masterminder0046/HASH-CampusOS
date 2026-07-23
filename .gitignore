@@ -1,0 +1,185 @@
+# ===========================================
+# HASH CampusOS - .gitignore
+# ===========================================
+
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+ENV/
+
+# Python Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Type Checkers
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# -----------------------------
+# Environment Variables
+# -----------------------------
+.env
+.env.*
+!.env.example
+
+# -----------------------------
+# Logs
+# -----------------------------
+logs/
+*.log
+*.out
+*.err
+
+# -----------------------------
+# SQLite
+# -----------------------------
+*.sqlite3
+*.db
+
+# -----------------------------
+# Flask
+# -----------------------------
+instance/
+.webassets-cache/
+
+# -----------------------------
+# FastAPI
+# -----------------------------
+*.pid
+
+# -----------------------------
+# Node.js / React
+# -----------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build
+dist/
+build/
+.next/
+out/
+
+# Cache
+.cache/
+.parcel-cache/
+.vite/
+
+# -----------------------------
+# IDE
+# -----------------------------
+.vscode/
+.idea/
+
+# -----------------------------
+# Operating System
+# -----------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# -----------------------------
+# Docker
+# -----------------------------
+docker-compose.override.yml
+
+# -----------------------------
+# Secrets
+# -----------------------------
+*.pem
+*.key
+*.crt
+*.p12
+
+# API Keys
+apikeys.json
+secrets.json
+credentials.json
+
+# Firebase
+firebase-adminsdk*.json
+
+# Google Cloud
+gcp-key.json
+
+# AWS
+.aws/
+
+# -----------------------------
+# Uploads
+# -----------------------------
+uploads/
+media/
+static/uploads/
+
+# -----------------------------
+# Generated Files
+# -----------------------------
+coverage/
+reports/
+temp/
+tmp/
+
+# -----------------------------
+# Database Backups
+# -----------------------------
+*.sql
+*.dump
+backup/
+backups/
+
+# -----------------------------
+# AI / ML
+# -----------------------------
+models/
+checkpoints/
+*.h5
+*.pt
+*.pth
+*.onnx
+
+# -----------------------------
+# Misc
+# -----------------------------
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# ===========================================
+# Keep these files
+# ===========================================
+!.gitignore
+!README.md
+!LICENSE
+!requirements.txt
+!package.json
+!package-lock.json
+!pnpm-lock.yaml
+!yarn.lock
+!Dockerfile
+!docker-compose.yml
+!docker-compose.yaml
