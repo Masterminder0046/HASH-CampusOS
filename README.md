@@ -29,9 +29,7 @@
     <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" alt="Line" />
   </a>
   
-  <br/><br/>
-
-  <br/><br/>
+ 
   
   <a href="#">
     <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" alt="Line" />
@@ -152,4 +150,4 @@ npm run dev
 <div align="center">
   <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=600&size=20&pause=1000&color=7C3AED&center=true&vCenter=true&width=400&height=40&lines=Designed+with+❤️;Powered+by+hash_tech" alt="Typing SVG Footer" />
 </div>
-"# HASH-CampusOS" 
+"# HASH-CampusOS" "# NANO SEVEN"
